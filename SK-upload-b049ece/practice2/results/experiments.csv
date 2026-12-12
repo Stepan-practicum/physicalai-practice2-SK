@@ -1,0 +1,6 @@
+experiment,training_command,override,checkpoint,train_mean_reward,successes,episodes,grasps,training_seconds,mean_final_distance_m,delta_mean_reward,delta_sr_percentage_points
+baseline,python3 -u train.py --exp_name baseline --num_envs 4096 --max_iters 1001 --seed 42,,model_1000.pt,1400.1587,10,10,10,5571,0.0106,+0.0000,0
+max_iters_500,python3 -u train.py --exp_name max_iters_500 --num_envs 4096 --max_iters 500 --seed 42,,model_499.pt,1206.3394,8,10,10,2797,0.0319,-193.8193,-20
+box_target_strong,python3 -u logs/box_target_strong/train_variant.py --exp_name box_target_strong --num_envs 4096 --max_iters 1001 --seed 42,env_cfg.reward_config.scales.box_target = 40.0,model_1000.pt,4638.9316,10,10,10,5539,0.0122,+3238.7729,0
+qpos_strong,python3 -u logs/qpos_strong/train_variant.py --exp_name qpos_strong --num_envs 4096 --max_iters 1001 --seed 42,env_cfg.reward_config.scales.robot_target_qpos = 30.0,model_1000.pt,4535.3584,0,10,0,4493,0.3680,+3135.1997,-100
+learning_rate_3e4,python3 -u logs/learning_rate_3e4/train_variant.py --exp_name learning_rate_3e4 --num_envs 4096 --max_iters 1001 --seed 42,"cfg_dict[""algorithm""][""learning_rate""] = 0.0003",model_1000.pt,1399.9181,10,10,10,5571,0.0060,-0.2406,0
